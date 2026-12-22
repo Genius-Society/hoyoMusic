@@ -126,10 +126,8 @@ def generate_music(args, region: str):
         input_patches = torch.tensor(
             [patchilizer.encode(prompt, add_special_patches=True)[:-1]], device=DEVICE
         )
-
         if tune == "":
             tokens = None
-
         else:
             prefix = patchilizer.decode(input_patches[0])
             remaining_tokens = prompt[len(prefix) :]
