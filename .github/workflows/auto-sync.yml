@@ -26,8 +26,8 @@ jobs:
         if: github.event_name == 'push'
         uses: worm-holes/sync-to-hf-action@main
         with:
-          hf_token: ${{ secrets.HF_TOKEN }}
-          space_id: kakamond/hoyoMusic
+          token: ${{ secrets.HF_TOKEN }}
+          repo_id: kakamond/hoyoMusic
           space_sdk: gradio
 
       # Step 3 (push): 同步至 ModelScope 创空间
@@ -36,20 +36,26 @@ jobs:
         uses: worm-holes/sync-to-ms-action@main
         with:
           token: ${{ secrets.MS_TOKEN }}
-          studio: Genius-Society/hoyoMusic
+          repo: Genius-Society/hoyoMusic
           exclude: README.md,requirements.txt,.git*
-          sync-remote: "true"
+          sync_remote: "true"
           restart: "true"
 
-      # Step 4 (schedule / workflow_dispatch): 更新 HuggingFace Space SDK
+      # Step 4: 更新 HuggingFace Space SDK
       - name: Update Hugging Face Space SDK
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         uses: worm-holes/upd-hf-space-sdk-action@main
         with:
           token: ${{ secrets.HF_TOKEN }}
           repo: kakamond/hoyoMusic
 
-      # Step 5 (schedule / workflow_dispatch): 超过 58 天无提交时保活
+      # Step 5: 更新 ModelScope Studio SDK
+      - name: Update ModelScope Studio SDK
+        uses: worm-holes/upd-ms-studio-sdk-action@main
+        with:
+          token: ${{ secrets.MS_TOKEN }}
+          studio_id: Genius-Society/hoyoMusic
+
+      # Step 6 (schedule / workflow_dispatch): 超过 58 天无提交时保活
       - name: Keep repository active
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         uses: worm-holes/keep-gh-ci-active-action@main
