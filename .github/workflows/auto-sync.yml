@@ -24,7 +24,7 @@ jobs:
       # Step 2 (push): 同步至 HuggingFace
       - name: Sync to Hugging Face Space
         if: github.event_name == 'push'
-        uses: worm-holes/sync-to-hf-space-action@main
+        uses: worm-holes/sync-to-hf-action@main
         with:
           hf_token: ${{ secrets.HF_TOKEN }}
           space_id: kakamond/hoyoMusic
@@ -33,7 +33,7 @@ jobs:
       # Step 3 (push): 同步至 ModelScope 创空间
       - name: Sync to ModelScope Studio
         if: github.event_name == 'push'
-        uses: worm-holes/sync-to-ms-studio-action@main
+        uses: worm-holes/sync-to-ms-action@main
         with:
           token: ${{ secrets.MS_TOKEN }}
           studio: Genius-Society/hoyoMusic
